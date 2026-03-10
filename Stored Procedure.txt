@@ -1,0 +1,25 @@
+CREATE TABLE student (
+    id NUMBER,
+    name VARCHAR2(50),
+    age NUMBER,
+    course VARCHAR2(50)
+);
+CREATE OR REPLACE PROCEDURE add_student(
+    s_id NUMBER,
+    s_name VARCHAR2,
+    s_age NUMBER,
+    s_course VARCHAR2
+)
+IS
+BEGIN
+    INSERT INTO student(id, name, age, course)
+    VALUES (s_id, s_name, s_age, s_course);
+
+    COMMIT;
+END;
+/
+BEGIN
+    add_student(101, 'Rahul', 21, 'BCA');
+END;
+/
+SELECT * FROM student;
